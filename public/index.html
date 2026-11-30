@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#131219">
+    <meta name="description" content="A music listening site for a class study on mood and navigation.">
+    <title>Roomtone · Listening study</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="wordmark"><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Roomtone</span>
+      <button class="exit-button" id="exit" type="button" hidden>Exit session</button>
+    </header>
+
+    <main id="main" class="picker-main">
+      <header class="picker-heading">
+        <h1>How are you<br> feeling right now?</h1>
+        <p>Choose the option that comes closest.</p>
+      </header>
+      <div class="mood-grid" aria-label="Choose your mood">
+        <button class="mood-card happy" data-mood="happy" type="button">
+          <span class="art art-happy" aria-hidden="true"><i></i></span>
+          <span class="card-label">Happy</span>
+        </button>
+        <button class="mood-card depressed" data-mood="depressed" type="button">
+          <span class="art art-depressed" aria-hidden="true"><i></i></span>
+          <span class="card-label">Depressed</span>
+        </button>
+        <button class="mood-card excited" data-mood="excited" type="button">
+          <span class="art art-excited" aria-hidden="true"><i></i></span>
+          <span class="card-label">Excited</span>
+        </button>
+      </div>
+    </main>
+
+    <template id="library-template">
+      <nav class="library-nav" aria-label="Music navigation">
+        <button id="featured" type="button" aria-current="page"></button>
+        <button id="all-tracks" type="button">All tracks</button>
+      </nav>
+      <div id="library-view"></div>
+    </template>
+
+    <section id="player" class="player" aria-label="Music player" hidden>
+      <div class="now-playing">
+        <span id="player-art" class="player-art" aria-hidden="true"></span>
+        <div><strong id="track-title">Choose a track</strong><span id="track-detail"></span></div>
+      </div>
+      <div class="transport">
+        <button id="previous" type="button" aria-label="Previous track"><span aria-hidden="true">‹</span></button>
+        <button id="toggle" type="button" aria-label="Play"><span aria-hidden="true">▶</span></button>
+        <button id="next" type="button" aria-label="Next track"><span aria-hidden="true">›</span></button>
+      </div>
+      <div class="timeline">
+        <span id="elapsed">0:00</span>
+        <input id="seek" type="range" aria-label="Playback position" min="0" max="1" step="0.1" value="0" disabled>
+        <span id="duration">0:00</span>
+      </div>
+      <p id="audio-message" class="player-message" role="status" hidden></p>
+      <audio id="audio" preload="none"></audio>
+    </section>
+
+    <dialog id="survey" aria-labelledby="survey-title">
+      <div class="survey-inner">
+        <h2 id="survey-title">How was your session?</h2>
+        <p class="survey-intro">If you submit, your selected mood and answers will be shared with the study organizer for this class assignment.</p>
+        <form id="survey-form">
+          <div id="ratings"></div>
+          <label class="comment-label" for="comment">Anything else you’d like to share? <span>Optional</span></label>
+          <textarea id="comment" name="comment" maxlength="500" rows="2" placeholder="Please leave out names or other personal details."></textarea>
+          <p id="survey-status" role="status" hidden></p>
+          <div class="survey-actions">
+            <button id="skip" class="secondary-button" type="button">Skip survey</button>
+            <button class="primary-button" type="submit">Submit answers</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+    <noscript><p class="script-message">Turn on JavaScript to use the music player and survey.</p></noscript>
+  </body>
+</html>
